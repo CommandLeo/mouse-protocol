@@ -156,6 +156,13 @@ function collectionShapes(): HIDCollectionInfo[][] {
   ]);
   // G-Wolves XVI: a single unnumbered 64-byte feature report, found by shape.
   shapes.push([{ ...collection(0xff00, 1), featureReports: [report(0, 64)] } as HIDCollectionInfo]);
+  // Fnatic Bolt: unnumbered 64-byte input/output reports on 0x00ff:0x0001.
+  // (The descriptor's `06 ff 00` is little-endian, so the page is 0x00FF.)
+  shapes.push([{
+    ...collection(0x00ff, 1),
+    inputReports: [report(0, 64)],
+    outputReports: [report(0, 64)],
+  } as HIDCollectionInfo]);
   // A device offering every usage page at once, so a driver that only needs one
   // of them is reachable without a shape per page.
   shapes.push(USAGE_PAGES.map((page) =>

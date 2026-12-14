@@ -28,6 +28,7 @@
       "@openmouse/protocol/endgame-gear-we": ["./src/endgame-gear/wireless.ts"],
       "@openmouse/protocol/endgame-gear-op1": ["./src/endgame-gear/op1.ts"],
       "@openmouse/protocol/finalmouse": ["./src/finalmouse/index.ts"],
+      "@openmouse/protocol/fnatic": ["./src/fnatic/index.ts"],
       "@openmouse/protocol/gearhub": ["./src/gearhub/index.ts"],
       "@openmouse/protocol/gearhub/ry6601": ["./src/gearhub/ry6601.ts"],
       "@openmouse/protocol/angry-miao": ["./src/angry-miao/index.ts"],

@@ -207,6 +207,10 @@
       "types": "./dist/fallen/index.d.ts",
       "import": "./dist/fallen/index.js"
     },
+    "./fnatic": {
+      "types": "./dist/fnatic/index.d.ts",
+      "import": "./dist/fnatic/index.js"
+    },
     "./redragon": {
       "types": "./dist/redragon/index.d.ts",
       "import": "./dist/redragon/index.js"

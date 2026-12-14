@@ -239,7 +239,15 @@ import {
 } from "@openmouse/protocol/instant";
 import { AJ200P_PRODUCTS, AJ200P_USAGE, AJ200P_USAGE_PAGE, AJ200P_VENDOR_ID } from "../ajazz/aj200p.ts";
 
+import {
+  FNATIC_PRODUCT_IDS,
+  FNATIC_USAGE,
+  FNATIC_USAGE_PAGE,
+  FNATIC_VENDOR_ID,
+} from "../fnatic/index.ts";
+
 export const VENDOR_ID = {
+  fnatic: FNATIC_VENDOR_ID,
   aulaSc590: SC590_PRO_WIRED_FILTER.vendorId,
   ajazzAj200p: AJ200P_VENDOR_ID,
   redgear: REDGEAR_X13_VENDOR_ID,
@@ -1163,6 +1171,14 @@ export const HUAWEI_HID_FILTERS: HIDDeviceFilter[] = [
   { vendorId: 0, productId: 0, usagePage: 0xff05, usage: 0x0001 },
 ];
 
+/** Fnatic Bolt receiver and cable: the 0x00FF 64-byte vendor collection only. */
+export const FNATIC_HID_FILTERS: HIDDeviceFilter[] = FNATIC_PRODUCT_IDS.map((productId) => ({
+  vendorId: FNATIC_VENDOR_ID,
+  productId,
+  usagePage: FNATIC_USAGE_PAGE,
+  usage: FNATIC_USAGE,
+}));
+
 const A4TECH_CONFIG_USAGE_PAGE = 0xff32;
 
 /** R36 Ultra 2.4 GHz receiver: report 7 on the vendor collection. */
@@ -1173,6 +1189,7 @@ export const A4TECH_HID_FILTERS: HIDDeviceFilter[] = [0xfa38].map((productId) =>
 }));
 
 export const SUPPORTED_HID_FILTERS: HIDDeviceFilter[] = [
+  ...FNATIC_HID_FILTERS,
   ...[HECATE_G3M_PRO_RECEIVER_ID, HECATE_G3M_PRO_WIRED_ID].map((productId) => ({
     vendorId: VENDOR_ID.hecate, productId, usagePage: HECATE_G3M_PRO_USAGE_PAGE, usage: HECATE_G3M_PRO_USAGE,
   })),

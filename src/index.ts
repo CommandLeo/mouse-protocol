@@ -8,6 +8,7 @@ export * as endgameGearWe from "./endgame-gear/wireless.js";
 export * as endgameGearOp1 from "./endgame-gear/op1.js";
 export * as endgameGearOt from "./endgame-gear/ot.js";
 export * as finalmouse from "./finalmouse/index.js";
+export * as fnatic from "./fnatic/index.js";
 export * as keychron from "./keychron/index.js";
 export * as lamzu from "./lamzu/index.js";
 export * as leobog from "./leobog/index.js";
